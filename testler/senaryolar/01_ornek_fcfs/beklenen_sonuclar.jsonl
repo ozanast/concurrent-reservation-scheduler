@@ -1,0 +1,9 @@
+{"no":1,"isci":1,"baslama_ms":0,"bitis_ms":50,"bekleme_ms":0,"durum":"RED","kod":"SLOT_DOLU"}
+{"no":2,"isci":2,"baslama_ms":0,"bitis_ms":20,"bekleme_ms":0,"durum":"TAMAM"}
+{"no":3,"isci":2,"baslama_ms":25,"bitis_ms":55,"bekleme_ms":15,"durum":"TAMAM"}
+{"no":4,"isci":1,"baslama_ms":55,"bitis_ms":65,"bekleme_ms":40,"durum":"RED","kod":"SLOT_DOLU"}
+{"no":5,"isci":2,"baslama_ms":60,"bitis_ms":70,"bekleme_ms":30,"durum":"TAMAM"}
+{"no":6,"isci":1,"baslama_ms":70,"bitis_ms":80,"bekleme_ms":35,"durum":"RED","kod":"KOTA_DOLU"}
+{"no":7,"isci":2,"baslama_ms":75,"bitis_ms":85,"bekleme_ms":35,"durum":"TAMAM"}
+{"no":8,"isci":1,"baslama_ms":85,"bitis_ms":105,"bekleme_ms":40,"durum":"TAMAM"}
+{"ozet":{"toplam_sure_ms":105,"toplam_bekleme_ms":195,"en_uzun_bekleme_ms":40,"baglam_degisimi":6,"tamam":5,"red":3}}

@@ -1,0 +1,9 @@
+{"varis_ms":0,"islem_ms":30,"tur":"rezervasyon","kullanici":"k1","kaynak":"SALON","slot":1}
+{"varis_ms":0,"islem_ms":30,"tur":"paket","kullanici":"k2","kalemler":[{"kaynak":"SALON","slot":1},{"kaynak":"SALON","slot":2}]}
+{"varis_ms":0,"islem_ms":30,"tur":"rezervasyon","kullanici":"k3","kaynak":"SALON","slot":2}
+{"varis_ms":0,"islem_ms":30,"tur":"rezervasyon","kullanici":"k4","kaynak":"SALON","slot":3}
+{"varis_ms":0,"islem_ms":30,"tur":"paket","kullanici":"k5","kalemler":[{"kaynak":"SALON","slot":3},{"kaynak":"SALON","slot":4}]}
+{"varis_ms":0,"islem_ms":30,"tur":"rezervasyon","kullanici":"k6","kaynak":"SALON","slot":4}
+{"varis_ms":0,"islem_ms":30,"tur":"rezervasyon","kullanici":"k7","kaynak":"SALON","slot":5}
+{"varis_ms":0,"islem_ms":30,"tur":"paket","kullanici":"k8","kalemler":[{"kaynak":"SALON","slot":5},{"kaynak":"SALON","slot":6}]}
+{"varis_ms":0,"islem_ms":30,"tur":"rezervasyon","kullanici":"k9","kaynak":"SALON","slot":6}

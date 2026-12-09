@@ -1,0 +1,65 @@
+{
+  "politika": "FCFS",
+  "isci_sayisi": 9,
+  "kuantum_ms": 20,
+  "baglam_ms": 5,
+  "yaslanma_ms": 50,
+  "roller": {
+    "OGRENCI": {
+      "oncelik": 1,
+      "kota": 2
+    },
+    "ARASTIRMACI": {
+      "oncelik": 2,
+      "kota": 4
+    },
+    "TEKNISYEN": {
+      "oncelik": 3,
+      "kota": 6
+    }
+  },
+  "kaynaklar": [
+    {
+      "id": "SALON",
+      "slot_sayisi": 6
+    }
+  ],
+  "kullanicilar": [
+    {
+      "id": "k1",
+      "rol": "ARASTIRMACI"
+    },
+    {
+      "id": "k2",
+      "rol": "ARASTIRMACI"
+    },
+    {
+      "id": "k3",
+      "rol": "ARASTIRMACI"
+    },
+    {
+      "id": "k4",
+      "rol": "ARASTIRMACI"
+    },
+    {
+      "id": "k5",
+      "rol": "ARASTIRMACI"
+    },
+    {
+      "id": "k6",
+      "rol": "ARASTIRMACI"
+    },
+    {
+      "id": "k7",
+      "rol": "ARASTIRMACI"
+    },
+    {
+      "id": "k8",
+      "rol": "ARASTIRMACI"
+    },
+    {
+      "id": "k9",
+      "rol": "ARASTIRMACI"
+    }
+  ]
+}

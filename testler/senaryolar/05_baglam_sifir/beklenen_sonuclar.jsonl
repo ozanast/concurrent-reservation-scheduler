@@ -1,0 +1,4 @@
+{"no":1,"isci":1,"baslama_ms":0,"bitis_ms":25,"bekleme_ms":0,"durum":"RED","kod":"SLOT_DOLU"}
+{"no":2,"isci":2,"baslama_ms":0,"bitis_ms":10,"bekleme_ms":0,"durum":"TAMAM"}
+{"no":3,"isci":2,"baslama_ms":10,"bitis_ms":25,"bekleme_ms":5,"durum":"TAMAM"}
+{"ozet":{"toplam_sure_ms":25,"toplam_bekleme_ms":5,"en_uzun_bekleme_ms":5,"baglam_degisimi":4,"tamam":2,"red":1}}

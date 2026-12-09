@@ -1,0 +1,53 @@
+{
+  "politika": "ONCELIK",
+  "isci_sayisi": 1,
+  "kuantum_ms": 20,
+  "baglam_ms": 5,
+  "yaslanma_ms": 50,
+  "roller": {
+    "OGRENCI": {
+      "oncelik": 1,
+      "kota": 2
+    },
+    "ARASTIRMACI": {
+      "oncelik": 2,
+      "kota": 4
+    },
+    "TEKNISYEN": {
+      "oncelik": 3,
+      "kota": 6
+    }
+  },
+  "kaynaklar": [
+    {
+      "id": "ODA-1",
+      "slot_sayisi": 4
+    },
+    {
+      "id": "LAB-1",
+      "slot_sayisi": 2
+    },
+    {
+      "id": "GPU-1",
+      "slot_sayisi": 3
+    }
+  ],
+  "kullanicilar": [
+    {
+      "id": "u1",
+      "rol": "OGRENCI"
+    },
+    {
+      "id": "u2",
+      "rol": "OGRENCI"
+    },
+    {
+      "id": "u3",
+      "rol": "ARASTIRMACI"
+    },
+    {
+      "id": "u4",
+      "rol": "TEKNISYEN"
+    }
+  ]
+}

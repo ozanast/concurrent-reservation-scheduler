@@ -1,0 +1,8 @@
+{"varis_ms":0,"islem_ms":50,"tur":"rezervasyon","kullanici":"u1","kaynak":"ODA-1","slot":1}
+{"varis_ms":0,"islem_ms":20,"tur":"rezervasyon","kullanici":"u2","kaynak":"ODA-1","slot":1}
+{"varis_ms":10,"islem_ms":30,"tur":"paket","kullanici":"u3","kalemler":[{"kaynak":"ODA-1","slot":2},{"kaynak":"LAB-1","slot":1}]}
+{"varis_ms":15,"islem_ms":10,"tur":"rezervasyon","kullanici":"u2","kaynak":"LAB-1","slot":1}
+{"varis_ms":30,"islem_ms":10,"tur":"rezervasyon","kullanici":"u2","kaynak":"GPU-1","slot":1}
+{"varis_ms":35,"islem_ms":10,"tur":"rezervasyon","kullanici":"u2","kaynak":"GPU-1","slot":2}
+{"varis_ms":40,"islem_ms":10,"tur":"iptal","kullanici":"u2","kaynak":"ODA-1","slot":1}
+{"varis_ms":45,"islem_ms":20,"tur":"rezervasyon","kullanici":"u4","kaynak":"LAB-1","slot":2}

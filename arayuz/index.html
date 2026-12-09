@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kayıt Haftası Rezervasyon Sunucusu</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%233b5bdb'/><rect x='3' y='4' width='6' height='3' rx='1' fill='white'/><rect x='6' y='9' width='7' height='3' rx='1' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="ust">
+  <div class="marka">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <h1>Kayıt Haftası Rezervasyon Sunucusu</h1>
+      <p>İşlem zamanlama · eşzamanlılık · kilitler</p>
+    </div>
+  </div>
+  <nav class="sekmeler" role="tablist">
+    <button role="tab" data-sekme="sim" class="aktif">Simülasyon</button>
+    <button role="tab" data-sekme="kars">Politika karşılaştırması</button>
+    <button role="tab" data-sekme="canli">Canlı mod</button>
+  </nav>
+</header>
+
+<div class="govde">
+  <!-- ============ SOL PANEL: girdi ve parametreler ============ -->
+  <aside class="yan">
+    <section class="yan-blok" id="girdi-blok">
+      <h3>Girdi</h3>
+      <label class="etiket" for="senaryo">Hazır senaryo</label>
+      <select id="senaryo"></select>
+
+      <div class="dosya-satiri">
+        <label class="dosya-btn">
+          <input type="file" id="dosya-baslangic" accept=".json,application/json">
+          <span class="dosya-tur">Başlangıç</span>
+          <span class="dosya-ad" id="ad-baslangic">—</span>
+        </label>
+        <label class="dosya-btn">
+          <input type="file" id="dosya-talepler" accept=".jsonl,.json,.txt">
+          <span class="dosya-tur">Talepler</span>
+          <span class="dosya-ad" id="ad-talepler">—</span>
+        </label>
+      </div>
+      <p class="ipucu" id="girdi-ozet">Dosyaları buraya sürükleyip bırakabilirsiniz.</p>
+    </section>
+
+    <section class="yan-blok">
+      <div class="blok-bas">
+        <h3>Parametreler</h3>
+        <button class="baglanti" id="param-sifirla" hidden>Dosyadaki değerlere dön</button>
+      </div>
+
+      <span class="etiket">Politika</span>
+      <div class="bolumlu" id="politika">
+        <button data-deger="FCFS" title="İlk gelen ilk işlenir (kesintisiz)">FCFS</button>
+        <button data-deger="SJF" title="En kısa iş önce (kesintisiz)">SJF</button>
+        <button data-deger="ONCELIK" title="Etkin öncelik + yaşlanma (kesintisiz)">ÖNCELİK</button>
+        <button data-deger="RR" title="Döngüsel, kuantum sonunda kesilir">RR</button>
+      </div>
+
+      <div class="param-izgara">
+        <div class="param" data-ad="isci_sayisi" data-min="1">
+          <span class="etiket">İşçi sayısı</span>
+          <div class="adim"><button data-yon="-1" aria-label="azalt">−</button><input type="number" min="1"><button data-yon="1" aria-label="artır">+</button></div>
+        </div>
+        <div class="param" data-ad="kuantum_ms" data-min="1" data-politika="RR">
+          <span class="etiket">Kuantum <small>ms</small></span>
+          <div class="adim"><button data-yon="-1" aria-label="azalt">−</button><input type="number" min="1"><button data-yon="1" aria-label="artır">+</button></div>
+        </div>
+        <div class="param" data-ad="baglam_ms" data-min="0">
+          <span class="etiket">Bağlam <small>ms</small></span>
+          <div class="adim"><button data-yon="-1" aria-label="azalt">−</button><input type="number" min="0"><button data-yon="1" aria-label="artır">+</button></div>
+        </div>
+        <div class="param" data-ad="yaslanma_ms" data-min="1" data-politika="ONCELIK">
+          <span class="etiket">Yaşlanma <small>ms</small></span>
+          <div class="adim"><button data-yon="-1" aria-label="azalt">−</button><input type="number" min="1"><button data-yon="1" aria-label="artır">+</button></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="yan-alt">
+      <button class="birincil" id="calistir">Simülasyonu çalıştır</button>
+      <div class="geri-bildirim" id="geri-bildirim" role="status" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ============ SİMÜLASYON ============ -->
+    <section class="sekme-icerik aktif" id="sekme-sim">
+      <div class="kartlar" id="sim-kartlar"></div>
+
+      <div class="panel cizelge-panel">
+        <div class="panel-bas">
+          <h2>İşçi zaman çizelgesi</h2>
+          <div class="lejant">
+            <span><i class="ornek-kutu calisma"></i>Çalışma parçası</span>
+            <span><i class="ornek-kutu devam"></i>Kuantumla kesildi</span>
+            <span><i class="ornek-kutu baglam"></i>Bağlam değişimi</span>
+            <span><i class="ornek-kutu red"></i>Reddedilen talebin son parçası</span>
+          </div>
+          <div class="yakinlastir">
+            <button id="uzaklas" title="Uzaklaştır (Ctrl + tekerlek)">−</button>
+            <button id="sigdir" title="Tümünü sığdır">Sığdır</button>
+            <button id="yakinlas" title="Yakınlaştır (Ctrl + tekerlek)">+</button>
+          </div>
+        </div>
+        <div class="cizelge-kaydir" id="cizelge-kaydir">
+          <div class="cizelge" id="cizelge"></div>
+        </div>
+        <div class="gezinme">
+          <button id="an-ilk" title="Başa">⏮</button>
+          <button id="an-onceki" title="Önceki olay anı (←)">◀</button>
+          <input type="range" id="an-kaydirici" min="0" max="0" value="0" aria-label="Zaman">
+          <button id="an-sonraki" title="Sonraki olay anı (→)">▶</button>
+          <button id="an-son" title="Sona">⏭</button>
+          <div class="an-gosterge"><b id="an-t">0</b> ms <span id="an-sira"></span></div>
+        </div>
+      </div>
+
+      <div class="alt-izgara">
+        <div class="panel tablo-panel">
+          <div class="panel-bas">
+            <h2>Talep tablosu</h2>
+            <div class="bolumlu kucuk" id="tablo-filtre">
+              <button data-deger="hepsi" class="secili">Tümü</button>
+              <button data-deger="TAMAM">Kabul</button>
+              <button data-deger="RED">Red</button>
+            </div>
+            <button class="ikincil kucuk" id="sonuc-indir" title="sonuclar.jsonl olarak indir">JSONL indir</button>
+          </div>
+          <div class="tablo-kaydir">
+            <table class="tablo" id="talep-tablosu">
+              <thead><tr>
+                <th data-alan="no" class="sayi">No</th>
+                <th data-alan="varis_ms" class="sayi">Varış</th>
+                <th data-alan="islem_ms" class="sayi">İşlem</th>
+                <th data-alan="tur">Tür</th>
+                <th data-alan="kullanici">Kullanıcı</th>
+                <th data-alan="istek">İstek</th>
+                <th data-alan="baslama_ms" class="sayi">Başlama</th>
+                <th data-alan="bitis_ms" class="sayi">Bitiş</th>
+                <th data-alan="bekleme_ms" class="sayi">Bekleme</th>
+                <th data-alan="isci" class="sayi">İşçi</th>
+                <th data-alan="sonuc">Sonuç</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel an-panel">
+          <div class="panel-bas"><h2 id="an-baslik">Seçilen an</h2></div>
+          <div class="an-icerik" id="an-icerik"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KARŞILAŞTIRMA ============ -->
+    <section class="sekme-icerik" id="sekme-kars">
+      <div class="panel">
+        <div class="panel-bas">
+          <h2>Dört politika, aynı talepler</h2>
+          <p class="aciklama">Diğer parametreler sol paneldeki gibidir; yalnızca politika değişir. En iyi değer vurgulanır.</p>
+        </div>
+        <div class="tablo-kaydir yatay">
+          <table class="tablo olcu-tablosu" id="olcu-tablosu"></table>
+        </div>
+      </div>
+      <div class="panel kars-talep-panel">
+        <div class="panel-bas">
+          <h2>Talep sonuçları</h2>
+          <label class="anahtar"><input type="checkbox" id="yalniz-degisen" checked> Yalnızca sonucu politikaya göre değişenler</label>
+          <span class="rozet" id="degisen-sayisi"></span>
+        </div>
+        <div class="tablo-kaydir">
+          <table class="tablo" id="kars-tablosu"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CANLI MOD ============ -->
+    <section class="sekme-icerik" id="sekme-canli">
+      <div class="panel canli-ust">
+        <div class="canli-kontrol">
+          <div>
+            <h2>Canlı mod</h2>
+            <p class="aciklama">İşçi sayısı kadar gerçek iş parçacığı çalışır. Talepler numara sırasıyla ortak kuyruktan alınır, her biri <code>islem_ms</code> kadar gerçekten bekler. Varış zamanı ve politika dikkate alınmaz.</p>
+          </div>
+          <div class="canli-secenek">
+            <div class="tekrar-grup">
+              <span class="etiket">Art arda çalıştırma sayısı</span>
+              <div class="bolumlu" id="tekrar">
+                <button data-deger="1">1</button>
+                <button data-deger="3">3</button>
+                <button data-deger="5" class="secili">5</button>
+                <button data-deger="10">10</button>
+              </div>
+            </div>
+            <button class="birincil" id="canli-baslat">Canlı modu başlat</button>
+          </div>
+        </div>
+        <div class="ilerleme-alani">
+          <div class="ilerleme"><div class="ilerleme-dolu" id="canli-cubuk"></div></div>
+          <div class="ilerleme-metin">
+            <span><b id="canli-islenen">0</b> / <span id="canli-toplam">0</span> talep işlendi</span>
+            <span>Geçen süre <b id="canli-sure">0</b> ms</span>
+            <span id="canli-tur"></span>
+          </div>
+        </div>
+      </div>
+      <div class="alt-izgara canli-izgara">
+        <div class="panel">
+          <div class="panel-bas">
+            <h2>Çalıştırma geçmişi</h2>
+            <button class="baglanti" id="gecmis-temizle">Temizle</button>
+          </div>
+          <div class="gecmis-ozet" id="gecmis-ozet"></div>
+          <div class="tablo-kaydir">
+            <table class="tablo" id="gecmis-tablosu"></table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-bas">
+            <h2>Son çalıştırmanın işlem günlüğü</h2>
+            <button class="ikincil kucuk" id="gunluk-indir" disabled>gunluk.jsonl indir</button>
+          </div>
+          <div id="dogrulama-sonucu"></div>
+          <div class="tablo-kaydir">
+            <table class="tablo" id="gunluk-tablosu"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="ipucu-balon" id="balon" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
